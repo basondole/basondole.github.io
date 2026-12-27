@@ -21,7 +21,7 @@ It is proactive and self-correcting. Under the hood, it uses a Generative AI mod
 Examples; Claude Code, Cline, OpenCode and Codex.
 
 >[!info] AI Agent
->A model by itself cannot do tasks it can only write texts in a chat in response to your prompts. Give it tools by coupling it with a harness and it becomes an AI agent.
+A model by itself cannot do tasks it can only write texts in a chat in response to your prompts. Give it tools by coupling it with a harness and it becomes an AI agent.
 
 ## Deployment Models
 
@@ -343,6 +343,16 @@ A multimodal model converts every input whether it's a paragraph of text, pixels
 - Image + Text: Snap a photo of an error screen alongside your code and ask, "What's causing this crash?"
 - Video + Audio: Upload a recorded clip and ask, "Summarize what the presenter drew on the whiteboard."
 
+### The Hardware Trade-Offs
+
+Giving an AI eyes and ears adds noticeable weight to your system compared to a text-only build:
+
+- Larger File Size & Extra RAM: A multimodal model requires extra neural network components—like a vision encoder and projector (*mmproj*) to translate pixels or sound waves into tokens. That adds 1 GB to 5+ GB to the download size and eats up extra GPU VRAM just to keep those components loaded. Multi-Modal Projector (*mmproj*) is a separate companion *.gguf* file required by local inference engines to give a text-based LLM "eyes" so it can understand images.
+- Heavy Token Consumption: A single sentence of text might only use 15 tokens, whereas one high-resolution screenshot can burn 1,000 to 2,000+ tokens (and a short video can burn tens of thousands). That quickly fills up your KV cache (conversation memory) and eats through RAM.
+
+Multimodal gives one model the power to see, hear, and read together—but if you never plan to upload images or videos, stripping out those extra senses with a text-only build keeps your downloads smaller, saves VRAM and keeps responses fast.
+
+
 ## Unrestricted and Poisoned Models
 
 When AI labs release a model, they train it to refuse certain sensitive or risky topics. For example you could ask your AI chat about a certain topic and it would reply with, "I'm sorry, I can't assist with that". Abliteration, uncensoring and jailbreaking are three different ways of getting an AI model to bypass its built-in safety refusals. These techniques range from permanently editing the model's brain to simply tricking it with clever phrasing.
@@ -397,16 +407,6 @@ How Model Poisoning Happens:
 
 - Data Poisoning during training: Attackers inject corrupted, false or malicious examples into the massive datasets scraped from the internet to train or fine-tune a model. Even a tiny fraction of poisoned data can alter how a massive LLM behaves.
 - Weight or File Poisoning in Open-Source Models: When downloading open-weight models to run locally, malicious actors may upload tampered model files on public repositories that either contain hidden backdoors or execute malicious code on your computer when loaded.
-
-
-### The Hardware Trade-Offs
-
-Giving an AI eyes and ears adds noticeable weight to your system compared to a text-only build:
-
-- Larger File Size & Extra RAM: A multimodal model requires extra neural network components—like a vision encoder and projector (*mmproj*) to translate pixels or sound waves into tokens. That adds 1 GB to 5+ GB to the download size and eats up extra GPU VRAM just to keep those components loaded. Multi-Modal Projector (*mmproj*) is a separate companion *.gguf* file required by local inference engines to give a text-based LLM "eyes" so it can understand images.
-- Heavy Token Consumption: A single sentence of text might only use 15 tokens, whereas one high-resolution screenshot can burn 1,000 to 2,000+ tokens (and a short video can burn tens of thousands). That quickly fills up your KV cache (conversation memory) and eats through RAM.
-
-Multimodal gives one model the power to see, hear, and read together—but if you never plan to upload images or videos, stripping out those extra senses with a text-only build keeps your downloads smaller, saves VRAM and keeps responses fast.
 
 
 ## Model Families 
@@ -613,5 +613,4 @@ Operation cost: Because a $350,000 8× H200 server costs roughly $35–$45/hour 
 
 Rent cost:
 - $2.00 – $4.50 per GPU/hour on large reserved cluster contracts.
-
 
