@@ -239,6 +239,68 @@
         margin-bottom: 0;
     }
 
+    /* Obsidian Callouts */
+    .obsidian-callout {
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border-left: 0.25em solid #0969da;
+      background-color: #ddf4ff;
+      border-radius: 6px;
+      color: #1f2328;
+    }
+    
+    .obsidian-callout-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #0969da;
+    }
+    
+    .obsidian-callout > :last-child {
+      margin-bottom: 0;
+    }
+    
+    .obsidian-callout[data-type="tip"],
+    .obsidian-callout[data-type="hint"],
+    .obsidian-callout[data-type="important"] {
+      border-left-color: #1a7f37;
+      background-color: #dafbe1;
+    }
+    
+    .obsidian-callout[data-type="tip"] .obsidian-callout-title,
+    .obsidian-callout[data-type="hint"] .obsidian-callout-title,
+    .obsidian-callout[data-type="important"] .obsidian-callout-title {
+      color: #1a7f37;
+    }
+    
+    .obsidian-callout[data-type="warning"],
+    .obsidian-callout[data-type="caution"],
+    .obsidian-callout[data-type="attention"] {
+      border-left-color: #9a6700;
+      background-color: #fff8c5;
+    }
+    
+    .obsidian-callout[data-type="warning"] .obsidian-callout-title,
+    .obsidian-callout[data-type="caution"] .obsidian-callout-title,
+    .obsidian-callout[data-type="attention"] .obsidian-callout-title {
+      color: #9a6700;
+    }
+    
+    .obsidian-callout[data-type="danger"],
+    .obsidian-callout[data-type="error"],
+    .obsidian-callout[data-type="bug"] {
+      border-left-color: #cf222e;
+      background-color: #ffebe9;
+    }
+    
+    .obsidian-callout[data-type="danger"] .obsidian-callout-title,
+    .obsidian-callout[data-type="error"] .obsidian-callout-title,
+    .obsidian-callout[data-type="bug"] .obsidian-callout-title {
+      color: #cf222e;
+    }
+    
     /* Responsive tables: scroll the table, not the page */
     table {
         display: block;
