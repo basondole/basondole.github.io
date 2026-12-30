@@ -1687,5 +1687,3 @@ This covers all we set out to explore. You are welcome to implement your own
 gNMI client if you will or contribute to gNMI open source efforts:
 - [gnmic](https://github.com/openconfig/gnmic)
 - [pygnmi](https://github.com/akarneliuk/pygnmi)
-
-Regards!
