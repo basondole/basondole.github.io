@@ -4,11 +4,6 @@ permalink: /blog/networkauto/grpc/
 layout: default
 ---
 
-I originally wrote this back in 2024 while working at Google.
-I dealt with this technology extensively then but didn't get around
-publishing this post until recently (this being October 2026).
-In fact this is my first public blog post in quite a while :) the last
-one was in 2021.
 
 # In This Post
 
